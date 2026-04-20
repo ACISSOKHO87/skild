@@ -14,7 +14,7 @@ const SkillCard = ({ skill }: { skill: SkillRecord }) => {
 
 	const handleCopy = async () => {
 		try {
-			navigator.clipboard.writeText(skill.installCommand);
+			await navigator.clipboard.writeText(skill.installCommand);
 			setCopied(true);
 			setTimeout(() => setCopied(false), 2000);
 		} catch (_e) {
@@ -48,7 +48,7 @@ const SkillCard = ({ skill }: { skill: SkillRecord }) => {
 							<p>
 								{skill.createdAt
 									? new Date(skill.createdAt as string).toLocaleDateString()
-									: "Unkown date"}
+									: "Unknown date"}
 							</p>
 						</div>
 					</div>

@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -8,7 +9,6 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import Navbar from "#/components/Navbar";
 import Crosshair from "@/components/Crosshair";
-import ClerkProvider from "../integrations/clerk/provider";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
@@ -58,7 +58,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				className="font-sans antialiased wrap-anywhere"
 				suppressHydrationWarning={true}
 			>
-				<ClerkProvider>
+				<ClerkProvider
+					publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}
+				>
 					<div id="root-layout">
 						<header>
 							<div className="frame">
