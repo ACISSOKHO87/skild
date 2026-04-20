@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import {
 	ArrowBigUp,
@@ -11,15 +12,32 @@ import { useState } from "react";
 
 const SkillCard = ({ skill }: { skill: SkillRecord }) => {
 	const [copied, setCopied] = useState(false);
+	const posthog = usePostHog();
 
 	const handleCopy = async () => {
 		try {
 			await navigator.clipboard.writeText(skill.installCommand);
 			setCopied(true);
 			setTimeout(() => setCopied(false), 2000);
+			posthog.capture("skill_install_command_copied", {
+				skill_id: skill.id,
+				skill_title: skill.title,
+				skill_slug: skill.slug,
+				skill_category: skill.category,
+				install_command: skill.installCommand,
+			});
 		} catch (_e) {
 			setCopied(false);
 		}
+	};
+
+	const handleOpen = () => {
+		posthog.capture("skill_card_opened", {
+			skill_id: skill.id,
+			skill_title: skill.title,
+			skill_slug: skill.slug,
+			skill_category: skill.category,
+		});
 	};
 	return (
 		<article className="skill-card">
@@ -86,7 +104,12 @@ const SkillCard = ({ skill }: { skill: SkillRecord }) => {
 						</div>
 					</div>
 					<div className="actions">
-						<Link to="/skills" className="open" title={`open-${skill.title}`}>
+						<Link
+							to="/skills"
+							className="open"
+							title={`open-${skill.title}`}
+							onClick={handleOpen}
+						>
 							<span>Open</span>
 							<ArrowUpRight size={14} />
 						</Link>

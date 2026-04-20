@@ -1,8 +1,15 @@
 import { Show, UserButton } from "@clerk/tanstack-react-start";
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import { LogIn } from "lucide-react";
 
 const Navbar = () => {
+	const posthog = usePostHog();
+
+	const handleSignInClick = () => {
+		posthog.capture("sign_in_link_clicked");
+	};
+
 	return (
 		<nav className="navbar">
 			<div className="brand">
@@ -19,7 +26,11 @@ const Navbar = () => {
 					<UserButton />
 				</Show>
 				<Show when="signed-out">
-					<Link to="/sign-in/$" className="btn-primary">
+					<Link
+						to="/sign-in/$"
+						className="btn-primary"
+						onClick={handleSignInClick}
+					>
 						<LogIn size={16} /> Sign in{" "}
 					</Link>
 				</Show>
